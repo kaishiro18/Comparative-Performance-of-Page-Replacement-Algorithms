@@ -1,9 +1,11 @@
-
 import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
 
 public class Main {
 
     public static void main(String[] args) {
+
         Scanner input = new Scanner(System.in);
 
         System.out.println("==================================");
@@ -14,8 +16,7 @@ public class Main {
         int numberOfFrames = input.nextInt();
 
         if (numberOfFrames <= 0) {
-            System.out.println("Number of frames must be greater than zero.");
-            input.close();
+            System.out.println("Number of frames must be greater than 0.");
             return;
         }
 
@@ -23,19 +24,26 @@ public class Main {
         int numberOfPages = input.nextInt();
 
         if (numberOfPages <= 0) {
-            System.out.println("Number of pages must be greater than zero.");
-            input.close();
+            System.out.println("Number of pages must be greater than 0.");
             return;
         }
 
-        int[] referenceString = new int[numberOfPages];
+        List<Integer> referenceString = new ArrayList<>();
 
-        System.out.println("\nEnter the reference string:");
+        System.out.println("Enter reference string:");
 
         for (int i = 0; i < numberOfPages; i++) {
-            System.out.print("Page " + (i + 1) + ": ");
-            referenceString[i] = input.nextInt();
+            referenceString.add(input.nextInt());
         }
+
+        run(referenceString, numberOfFrames);
+
+        input.close();
+    }
+
+    public static void run(List<Integer> referenceString, int numberOfFrames) {
+
+        int numberOfPages = referenceString.size();
 
         int[] frames = new int[numberOfFrames];
 
@@ -47,7 +55,6 @@ public class Main {
         int faults = 0;
         int pointer = 0;
 
-        // TABLE HEADER
         System.out.println("\nFIFO SIMULATION TABLE");
 
         printBorder(numberOfFrames);
@@ -65,11 +72,12 @@ public class Main {
         // PROCESS REFERENCE STRING
         for (int i = 0; i < numberOfPages; i++) {
 
-            int currentPage = referenceString[i];
+            int currentPage = referenceString.get(i);
             boolean pageFound = false;
 
             // CHECK IF PAGE EXISTS
             for (int j = 0; j < numberOfFrames; j++) {
+
                 if (frames[j] == currentPage) {
                     pageFound = true;
                     break;
@@ -108,7 +116,6 @@ public class Main {
             System.out.printf(" %-6s |%n", result);
         }
 
-        // TABLE FOOTER
         printBorder(numberOfFrames);
 
         // FINAL RESULTS
@@ -118,7 +125,7 @@ public class Main {
         double faultPercentage =
                 (double) faults / numberOfPages * 100.0;
 
-        System.out.println("\n================ FINAL RESULTS ================");
+        System.out.println("\n========== FIFO FINAL RESULTS ==========");
 
         System.out.print("Final Frames: ");
 
@@ -135,12 +142,10 @@ public class Main {
         System.out.printf("Hit Percentage: %.2f%%%n", hitPercentage);
         System.out.printf("Fault Percentage: %.2f%%%n", faultPercentage);
 
-        System.out.println("================================================");
-
-        input.close();
+        System.out.println("========================================");
     }
 
-    // METHOD FOR TABLE BORDERS
+    // TABLE BORDER METHOD
     public static void printBorder(int numberOfFrames) {
 
         System.out.print("+-----------+");
